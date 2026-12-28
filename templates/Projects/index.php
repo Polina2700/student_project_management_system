@@ -5,6 +5,8 @@
  */
 ?>
 <div class="projects index content">
+    <?php $identity = $this->request->getAttribute('identity'); ?>
+    <p>Hello, <?= h($identity->get('first_name') . ' ' . $identity->get('last_name')) ?></p>
     <?= $this->Html->link(__('Submit a project'), ['action' => 'add'], ['class' => 'button float-right']) ?>
     <h3><?= __('Public projects') ?></h3>
 
