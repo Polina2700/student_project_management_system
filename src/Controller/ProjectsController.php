@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 namespace App\Controller;
+use Cake\Http\Exception\ForbiddenException;
 
 class ProjectsController extends AppController
 {
@@ -10,6 +11,11 @@ class ProjectsController extends AppController
      */
     public function index()
     {
+        // The administrator works with the full list instead of the public one.
+        if ($this->Authentication->getIdentity()->get('role') === 'admin') {
+            return $this->redirect(['action' => 'all']);
+        }
+
         $projects = $this->Projects->find()
             ->contain(['Users' => fn ($q) => $q->select(['id', 'first_name', 'last_name'])])
             ->where(['Projects.is_public' => true])
@@ -44,5 +50,22 @@ class ProjectsController extends AppController
         }
 
         $this->set(compact('project'));
+    }
+
+    /**
+     * List of all projects, only for the administrator.
+     */
+    public function all()
+    {
+        if ($this->Authentication->getIdentity()->get('role') !== 'admin') {
+            throw new ForbiddenException(__('Only the administrator can see all projects.'));
+        }
+
+        $projects = $this->Projects->find()
+            ->contain(['Users' => fn ($q) => $q->select(['id', 'first_name', 'last_name'])])
+            ->orderBy(['Projects.created' => 'DESC'])
+            ->all();
+
+        $this->set(compact('projects'));
     }
 }
