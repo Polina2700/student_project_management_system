@@ -1,58 +1,42 @@
-# CakePHP Application Skeleton
+# Student Project Management System
 
-![Build Status](https://github.com/cakephp/app/actions/workflows/ci.yml/badge.svg?branch=5.x)
-[![Total Downloads](https://img.shields.io/packagist/dt/cakephp/app.svg?style=flat-square)](https://packagist.org/packages/cakephp/app)
-[![PHPStan](https://img.shields.io/badge/PHPStan-level%208-brightgreen.svg?style=flat-square)](https://github.com/phpstan/phpstan)
+A website where students register, submit their projects and browse the projects
+that other students allowed to be shown. An administrator sees all submitted projects.
 
-A skeleton for creating applications with [CakePHP](https://cakephp.org) 5.x.
+Project for the course Data Engineering and Distributed Information Systems (DEDIS),
+UP FAMNIT. Author: Polina Koshkina.
 
-The framework source code can be found here: [cakephp/cakephp](https://github.com/cakephp/cakephp).
+## Technologies
+
+- PHP 8.2, CakePHP 5
+- MySQL / MariaDB (XAMPP)
+- CakePHP Authentication plugin
 
 ## Installation
 
-1. Download [Composer](https://getcomposer.org/doc/00-intro.md) or update `composer self-update`.
-2. Run `php composer.phar create-project --prefer-dist cakephp/app [app_name]`.
+1. Clone the repository and install the dependencies:
 
-If Composer is installed globally, run
+   ```bash
+   git clone https://github.com/Polina2700/student_project_management_system.git
+   cd student_project_management_system
+   composer install
+   ```
 
-```bash
-composer create-project --prefer-dist cakephp/app
-```
+2. Create an empty database called `student_projects`.
+3. If `config/app_local.php` does not exist, copy `config/app_local.example.php` to it.
+   Set `username`, `password` and `database` in the `Datasources.default` section.
+4. Create the tables and start the server:
 
-In case you want to use a custom app dir name (e.g. `/myapp/`):
+   ```bash
+   bin/cake migrations migrate
+   bin/cake server
+   ```
 
-```bash
-composer create-project --prefer-dist cakephp/app myapp
-```
+5. Open http://localhost:8765
 
-You can now either use your machine's webserver to view the default home page, or start
-up the built-in webserver with:
+On Windows use `bin\cake` instead of `bin/cake`.
 
-```bash
-bin/cake server -p 8765
-```
+## Administrator account
 
-Then visit `http://localhost:8765` to see the welcome page.
-
-## Demo app
-
-Check out the [5.x-demo branch](https://github.com/cakephp/app/tree/5.x-demo), which contains demo migrations and a seeder.
-See the [README](https://github.com/cakephp/app/blob/5.x-demo/README.md) on how to get it running.
-
-## Update
-
-Since this skeleton is a starting point for your application and various files
-would have been modified as per your needs, there isn't a way to provide
-automated upgrades, so you have to do any updates manually.
-
-## Configuration
-
-Read and edit the environment specific `config/app_local.php` and set up the
-`'Datasources'` and any other configuration relevant for your application.
-Other environment agnostic settings can be changed in `config/app.php`.
-
-## Layout
-
-The app skeleton uses [Milligram](https://milligram.io/) (v1.3) minimalist CSS
-framework by default. You can, however, replace it with any other library or
-custom styles.
+Register a normal user on the website, then change the value of `role`
+from `student` to `admin` in the `users` table and log in again.
